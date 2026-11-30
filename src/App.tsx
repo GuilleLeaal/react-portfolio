@@ -9,6 +9,7 @@ import GWeb from "./components/GWeb";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
+import PortfolioIntro from "./components/PortfolioIntro";
 
 export default function App() {
   const [language, setLanguage] = useState<Language>(() => {
@@ -34,6 +35,7 @@ export default function App() {
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage }}>
+      <PortfolioIntro />
       <Navbar />
       <main id="main" tabIndex={-1}>
         <Hero />

@@ -1,0 +1,161 @@
+.portfolio-intro {
+  --cell: clamp(12px, min(4.4vw, 4.5vh), 22px);
+  --seam: calc(50% + var(--cell) * 6.5);
+  --exit-delay: 1000ms;
+  --exit-duration: 530ms;
+  --exit-easing: cubic-bezier(0.76, 0, 0.24, 1);
+  position: fixed;
+  z-index: 150;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro-panel {
+  position: absolute;
+  inset-inline: 0;
+  background-color: #090d0b;
+  pointer-events: auto;
+  animation-duration: var(--exit-duration);
+  animation-delay: var(--exit-delay);
+  animation-timing-function: var(--exit-easing);
+  animation-fill-mode: forwards;
+}
+
+.intro-panel-top {
+  top: 0;
+  bottom: calc(100% - var(--seam));
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  background-image: radial-gradient(ellipse at 50% 100%, #15251c, transparent 68%);
+  animation-name: intro-panel-up;
+}
+
+.intro-panel-bottom {
+  top: var(--seam);
+  bottom: 0;
+  background-image: radial-gradient(ellipse at 50% 0%, #15251c, transparent 68%);
+  animation-name: intro-panel-down;
+}
+
+.intro-mark {
+  position: relative;
+  display: grid;
+  grid-template: repeat(10, var(--cell)) / repeat(14, var(--cell));
+  margin-bottom: calc(var(--cell) * 1.5);
+}
+
+.intro-grid {
+  position: absolute;
+  inset: calc(var(--cell) * -1);
+  border: 1px solid #65e5a130;
+  background-image:
+    linear-gradient(to right, #65e5a127 1px, transparent 1px),
+    linear-gradient(to bottom, #65e5a127 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: -1px -1px;
+  animation: intro-grid-in 480ms ease-out both;
+}
+
+.intro-grid::before,
+.intro-grid::after {
+  content: "";
+  position: absolute;
+  width: calc(var(--cell) * 0.65);
+  height: calc(var(--cell) * 0.65);
+  border: solid var(--accent);
+}
+
+.intro-grid::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+
+.intro-grid::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+.intro-pixel {
+  z-index: 0;
+  margin: 1px;
+  background: var(--ink);
+  animation: intro-pixel-in 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.intro-pixel-accent {
+  background: var(--accent);
+}
+
+.intro-seam {
+  position: absolute;
+  top: var(--seam);
+  inset-inline: 0;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: calc(50% + var(--cell) * 6) center;
+  animation: intro-seam-sweep 480ms 790ms var(--exit-easing) both;
+}
+
+@keyframes intro-grid-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+@keyframes intro-pixel-in {
+  from {
+    opacity: 0;
+    transform: translateY(65%) scale(0.25);
+  }
+  48% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes intro-seam-sweep {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  48% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-panel-up {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-panel-down {
+  to {
+    transform: translateY(100%);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-intro {
+    display: none;
+  }
+}
